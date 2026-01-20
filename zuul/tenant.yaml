@@ -1,0 +1,8 @@
+- tenant:
+    name: sandbox
+    source:
+      github:
+        config-projects:
+          - stefan1493/zuul-config
+        untrusted-projects:
+          - stefan1493/PresentationWebSite

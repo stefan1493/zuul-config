@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  zookeeper:
+    image: zookeeper:3.8
+
+  scheduler:
+    image: zuul/zuul-scheduler:latest
+    depends_on: [zookeeper]
+    volumes:
+      - ./zuul:/etc/zuul
+    command: zuul-scheduler -d
+
+  web:
+    image: zuul/zuul-web:latest
+    depends_on: [scheduler]
+    volumes:
+      - ./zuul:/etc/zuul
+    ports:
+      - "9000:9000"
+    command: zuul-web -d
+
+  executor:
+    image: zuul/zuul-executor:latest
+    depends_on: [scheduler]
+    volumes:
+      - ./zuul:/etc/zuul
+    command: zuul-executor -d
